@@ -15,16 +15,16 @@ A lightweight availability monitor for the LifeTree backend, powered by GitHub A
 
 ```text
 .github/workflows/keepalive.yml  Scheduled backend check
-dashboard/index.html             Dashboard markup
-dashboard/style.css              Dashboard styles
-dashboard/app.js                 GitHub Actions API integration and chart
+docs/index.html                  Dashboard markup
+docs/style.css                   Dashboard styles
+docs/app.js                      GitHub Actions API integration and chart
 ```
 
 ## Enable the dashboard
 
 1. Open the repository **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/dashboard**.
+3. Select branch **main** and folder **/docs**.
 4. Save and wait for GitHub Pages to publish the site.
 
 The dashboard URL will be:
