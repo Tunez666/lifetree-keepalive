@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f6f1">
+  <meta name="theme-color" content="#171d19">
   <meta name="description" content="LifeTree backend availability monitor">
   <title>LifeTree Monitor</title>
   <link rel="stylesheet" href="./style.css">
@@ -29,7 +29,10 @@
         <h1>Service health</h1>
         <p class="muted">A quiet look at your LifeTree backend availability.</p>
       </div>
-      <div id="service-status" class="status-pill status-loading"><span></span><b>Loading status</b></div>
+      <div class="intro-actions">
+        <a class="primary-button" href="https://github.com/Tunez666/lifetree-keepalive/actions/workflows/keepalive.yml" target="_blank" rel="noreferrer">▶ Run check manually</a>
+        <div id="service-status" class="status-pill status-loading"><span></span><b>Loading status</b></div>
+      </div>
     </section>
 
     <section class="service-card panel">
