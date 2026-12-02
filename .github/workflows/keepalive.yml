@@ -1,0 +1,53 @@
+name: LifeTree KeepAlive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lifetree-keepalive
+  cancel-in-progress: false
+
+jobs:
+  check-backend:
+    name: Check LifeTree backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Check backend HTTP status
+        id: health
+        shell: bash
+        run: |
+          URL="https://lifetreets.onrender.com/"
+          echo "Checking: $URL"
+
+          HTTP_STATUS=$(curl \
+            --silent \
+            --show-error \
+            --output /dev/null \
+            --write-out "%{http_code}" \
+            --max-time 45 \
+            "$URL") || CURL_EXIT=$?
+
+          CURL_EXIT=${CURL_EXIT:-0}
+          echo "HTTP status: ${HTTP_STATUS:-000}"
+          echo "curl exit code: $CURL_EXIT"
+
+          if [ "$CURL_EXIT" -ne 0 ] || [ "$HTTP_STATUS" != "200" ]; then
+            echo "result=failure" >> "$GITHUB_OUTPUT"
+            echo "### ❌ LifeTree backend check failed" >> "$GITHUB_STEP_SUMMARY"
+            echo "- URL: $URL" >> "$GITHUB_STEP_SUMMARY"
+            echo "- HTTP status: ${HTTP_STATUS:-000}" >> "$GITHUB_STEP_SUMMARY"
+            echo "- curl exit code: $CURL_EXIT" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+          echo "result=success" >> "$GITHUB_OUTPUT"
+          echo "### ✅ LifeTree backend is responding" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: $URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "- HTTP status: 200" >> "$GITHUB_STEP_SUMMARY"
