@@ -94,11 +94,12 @@ function renderChart() {
   const counts = [];
   for (let offset = days - 1; offset >= 0; offset--) {
     const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset);
-    const key = day.toLocaleDateString("en-CA");
+    const key = [day.getFullYear(), String(day.getMonth() + 1).padStart(2, "0"), String(day.getDate()).padStart(2, "0")].join("-");
     labels.push(day.toLocaleDateString(undefined, { month: "short", day: "numeric" }));
     counts.push(runs.filter(run => {
       const created = new Date(run.created_at);
-      return created.toLocaleDateString("en-CA") === key &&
+      const createdKey = [created.getFullYear(), String(created.getMonth() + 1).padStart(2, "0"), String(created.getDate()).padStart(2, "0")].join("-");
+      return createdKey === key &&
         run.status === "completed" && run.conclusion === "success";
     }).length);
   }
