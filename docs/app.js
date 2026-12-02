@@ -118,8 +118,8 @@ function renderChart() {
       datasets: [{
         label: "HTTP 200 responses",
         data: counts,
-        backgroundColor: "rgba(102, 139, 112, 0.72)",
-        hoverBackgroundColor: "rgba(65, 105, 77, 0.88)",
+        backgroundColor: "rgba(132, 174, 137, 0.78)",
+        hoverBackgroundColor: "rgba(157, 198, 155, 0.92)",
         borderRadius: 6,
         maxBarThickness: 25,
       }],
@@ -132,8 +132,8 @@ function renderChart() {
         tooltip: { displayColors: false, callbacks: { label: context => ` ${context.parsed.y} successful checks` } },
       },
       scales: {
-        x: { grid: { display: false }, ticks: { color: "#929f94", maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }, border: { display: false } },
-        y: { beginAtZero: true, suggestedMax: 1, ticks: { precision: 0, color: "#929f94" }, grid: { color: "#edf1eb" }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { color: "#9aaa9d", maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }, border: { display: false } },
+        y: { beginAtZero: true, suggestedMax: 1, ticks: { precision: 0, color: "#929f94" }, grid: { color: "#354238" }, border: { display: false } },
       },
     },
   });
